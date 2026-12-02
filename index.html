@@ -582,6 +582,25 @@
 
   </main>
 
+  <!-- Minimalist Credits Footer -->
+  <footer class="w-full max-w-3xl mx-auto px-4 pb-3 pt-1 flex items-center justify-center">
+    <p class="text-[11px] muted-text flex items-center gap-1">
+      <span>Game made with</span>
+      <span class="relative inline-flex items-center">
+        <span id="samcut-easter-egg"
+              role="tooltip"
+              class="hidden absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2.5 py-1 rounded-lg text-[10px] font-medium whitespace-nowrap card-surface border hairline-border shadow-md pointer-events-none z-40"
+              style="color: var(--text-main);">
+          Sldexx thanks for the pen :D
+        </span>
+        <span id="btn-credit-samcut"
+              class="cursor-default select-none focus:outline-none">
+          Samcut_NT
+        </span>
+      </span>
+    </p>
+  </footer>
+
   <!-- ==================== VICTORY MODAL ==================== -->
   <div id="modal-victory" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="w-full max-w-xs card-surface rounded-2xl p-6 text-center flex flex-col gap-3 shadow-xl">
@@ -1888,6 +1907,30 @@
         drawPortalConnectors();
       }
     });
+
+    // Credits Easter-Egg Tooltip Toggle ("Sldexx thanks for the pen :D")
+    const samcutBtn = document.getElementById('btn-credit-samcut');
+    const samcutEgg = document.getElementById('samcut-easter-egg');
+    if (samcutBtn && samcutEgg) {
+      samcutBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = samcutEgg.classList.contains('hidden');
+        samcutEgg.classList.toggle('hidden', !isHidden);
+        if (isHidden) {
+          AudioEngine.select();
+          clearTimeout(samcutEgg._hideTimer);
+          samcutEgg._hideTimer = setTimeout(() => {
+            samcutEgg.classList.add('hidden');
+          }, 4000);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!samcutBtn.contains(e.target)) {
+          samcutEgg.classList.add('hidden');
+        }
+      });
+    }
 
     // Boot Application
     window.addEventListener('DOMContentLoaded', () => {
